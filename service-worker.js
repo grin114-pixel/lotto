@@ -1,4 +1,4 @@
-const CACHE_NAME = "lotto-daebak-v3";
+const CACHE_NAME = "lotto-daebak-v4";
 
 const APP_SHELL = [
   "./",
