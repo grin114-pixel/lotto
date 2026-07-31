@@ -51,10 +51,11 @@
         </div>
       </section>
 
-      <!-- 당첨 금액 입력 섹션 -->
+      <!-- 당첨 금액 섹션 -->
       <section class="card winning-card">
         <div class="card-title">
-          <span>🏆 당첨 금액 입력</span>
+          <span>🏆 당첨 금액</span>
+          <strong class="winning-total" id="totalWinning">0원</strong>
         </div>
 
         <form id="winningForm" class="winning-form">
@@ -74,10 +75,6 @@
             <button type="submit" class="primary-btn">추가</button>
           </div>
         </form>
-
-        <div class="winning-total">
-          총 당첨 금액: <strong id="totalWinning">0원</strong>
-        </div>
 
         <ul id="winningList" class="winning-list">
           <!-- entries injected here -->

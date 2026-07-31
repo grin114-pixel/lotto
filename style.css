@@ -266,7 +266,7 @@ html, body {
 }
 
 .net-total {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 700;
   text-align: center;
   margin: 4px 0 14px;
@@ -274,7 +274,7 @@ html, body {
 }
 
 .net-total .unit {
-  font-size: 13px;
+  font-size: 14px;
   margin-left: 3px;
   color: var(--text-muted);
   font-weight: 600;
@@ -296,6 +296,20 @@ html, body {
 
 .meta-value.positive {
   color: var(--positive);
+}
+
+.summary-card .meta-item {
+  gap: 6px;
+  padding: 14px 10px;
+}
+
+.summary-card .meta-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.summary-card .meta-value {
+  font-size: 16px;
 }
 
 .winning-form {
@@ -343,15 +357,9 @@ html, body {
 }
 
 .winning-total {
-  font-size: 14px;
-  color: var(--text-muted);
-  margin-bottom: 14px;
-  text-align: right;
-}
-
-.winning-total strong {
-  color: var(--positive);
   font-size: 17px;
+  font-weight: 800;
+  color: var(--positive);
 }
 
 .winning-list {
@@ -361,8 +369,6 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-height: 260px;
-  overflow-y: auto;
 }
 
 .winning-item {
