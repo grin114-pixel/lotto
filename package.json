@@ -1,0 +1,8 @@
+{
+  "name": "lotto-daebak",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/generate-config.js",
+    "start": "node scripts/generate-config.js && node serve.js"
+  }
+}
