@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>로또 대박</title>
+<meta name="description" content="매주 로또 구매 금액과 당첨 금액을 기록하는 PWA" />
+<meta name="theme-color" content="#302b63" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" href="./icons/icon-192.png" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="로또 대박" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="logo">🎱</div>
+      <h1>로또 대박</h1>
+      <p class="subtitle">매주 월요일, 대박을 향해</p>
+    </header>
+
+    <div id="configBanner" class="config-banner hidden">
+      ⚠️ Supabase가 아직 연결되지 않았어요. <code>supabase-config.js</code> 파일에 프로젝트 URL과 anon key를 입력하면 여러 기기에서 동기화돼요. 지금은 이 기기에만 데이터가 저장됩니다.
+    </div>
+
+    <main>
+      <!-- 순손익 섹션 -->
+      <section class="card summary-card">
+        <div class="card-title">
+          <span>📊 순손익</span>
+        </div>
+
+        <div class="net-total" id="netResult">
+          <span id="netValue">0</span><span class="unit">원</span>
+        </div>
+
+        <div class="purchase-meta">
+          <div class="meta-item">
+            <span class="meta-label">총 구매</span>
+            <span class="meta-value negative" id="summaryPurchase">0원</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">총 당첨</span>
+            <span class="meta-value positive" id="summaryWinning">0원</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 당첨 금액 입력 섹션 -->
+      <section class="card winning-card">
+        <div class="card-title">
+          <span>🏆 당첨 금액 입력</span>
+        </div>
+
+        <form id="winningForm" class="winning-form">
+          <div class="winning-form-row">
+            <select id="winningType" required>
+              <option value="로또 6/45">로또 6/45</option>
+              <option value="연금복권720+">연금복권720+</option>
+              <option value="스피또1000">스피또1000</option>
+              <option value="스피또2000">스피또2000</option>
+              <option value="즉석복권">즉석복권</option>
+              <option value="기타">기타</option>
+            </select>
+            <input type="date" id="winningDate" required />
+          </div>
+          <div class="winning-form-row">
+            <input type="number" id="winningAmount" placeholder="당첨 금액 (원)" min="0" step="100" required />
+            <button type="submit" class="primary-btn">추가</button>
+          </div>
+        </form>
+
+        <div class="winning-total">
+          총 당첨 금액: <strong id="totalWinning">0원</strong>
+        </div>
+
+        <ul id="winningList" class="winning-list">
+          <!-- entries injected here -->
+        </ul>
+        <p id="emptyMessage" class="empty-message">아직 등록된 당첨 내역이 없어요.</p>
+      </section>
+
+      <!-- 구매 금액 섹션 -->
+      <section class="card purchase-card">
+        <div class="card-title">
+          <span>💸 누적 구매 금액</span>
+          <button id="settingsToggle" class="icon-btn" title="구매 설정">⚙️</button>
+        </div>
+
+        <div class="purchase-total">
+          <span id="totalPurchase">0</span><span class="unit">원</span>
+        </div>
+
+        <div class="purchase-meta">
+          <div class="meta-item">
+            <span class="meta-label">구매 횟수</span>
+            <span class="meta-value" id="purchaseCount">0회</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">회당 구매액</span>
+            <span class="meta-value" id="weeklyAmountDisplay">10,000원</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">시작일</span>
+            <span class="meta-value" id="startDateDisplay">2026.01.26</span>
+          </div>
+        </div>
+
+        <div id="settingsPanel" class="settings-panel hidden">
+          <div class="settings-row">
+            <label for="startDateInput">구매 시작일</label>
+            <input type="date" id="startDateInput" value="2026-01-26" />
+          </div>
+          <div class="settings-row">
+            <label for="weeklyAmountInput">주당 구매 금액</label>
+            <input type="number" id="weeklyAmountInput" value="10000" min="0" step="1000" />
+          </div>
+          <button id="saveSettingsBtn" class="primary-btn small">저장</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>행운을 빕니다 🍀</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
