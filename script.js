@@ -225,7 +225,8 @@ function renderSummary(totalPurchase, totalWinning) {
 
   const net = totalWinning - totalPurchase;
   const isPositive = net >= 0;
-  netValueEl.textContent = (isPositive ? "+" : "") + Math.abs(net).toLocaleString("ko-KR");
+  const sign = net > 0 ? "+" : net < 0 ? "-" : "";
+  netValueEl.textContent = sign + Math.abs(net).toLocaleString("ko-KR");
   netValueEl.classList.toggle("positive", isPositive);
   netValueEl.classList.toggle("negative", !isPositive);
   const netResultEl = document.getElementById("netResult");
